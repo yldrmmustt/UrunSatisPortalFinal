@@ -1,0 +1,129 @@
+﻿@model List<UrunSatisPortal.Models.Product>
+
+@{
+    ViewData["Title"] = "Ürün Listesi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📦 Ürün Yönetimi</h2>
+    <a href="/Admin/Product/Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Yeni Ürün Ekle
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-bordered table-hover mb-0 align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th style="width: 100px;">Görsel</th>
+                    <th>Ürün Adı</th>
+                    <th>Fiyat</th>
+                    <th>Stok</th>
+                    <th>Kategori</th>
+                    <th style="width: 150px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+
+                        <td class="text-center">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl.Replace("\\", "/")"
+                                     style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px; border: 1px solid #ddd;" />
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">Görsel Yok</span>
+                            }
+                        </td>
+
+                        <td class="fw-bold">@item.Name</td>
+                        <td>@item.Price.ToString("C2")</td>
+
+                        <td class="text-center">
+                            @if (item.Stock > 10)
+                            {
+                                <span class="badge bg-success">@item.Stock Adet</span>
+                            }
+                            else if (item.Stock > 0)
+                            {
+                                <span class="badge bg-warning text-dark">Son @item.Stock!</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Tükendi</span>
+                            }
+                        </td>
+
+                        <td>@(item.Category != null ? item.Category.Name : "-")</td>
+
+                        <td>
+                            <a href="/Admin/Product/Edit/@item.Id" class="btn btn-warning btn-sm text-dark" title="Düzenle">
+                                ✏️
+                            </a>
+
+                            <button class="btn btn-danger btn-sm btn-sil" data-id="@item.Id" title="Sil">
+                                🗑️
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning m-3">Henüz sistemde kayıtlı ürün yok.</div>
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        $(document).ready(function () {
+            $(".btn-sil").click(function () {
+                var btn = $(this);
+                var id = btn.data("id");
+
+                Swal.fire({
+                    title: 'Emin misiniz?',
+                    text: "Bu ürünü silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Evet, Sil!',
+                    cancelButtonText: 'İptal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: '/Admin/Product/DeleteAjax/' + id,
+                            type: 'POST',
+                            success: function (response) {
+                                if (response.success) {
+                                    btn.closest("tr").fadeOut(500, function() {
+                                        $(this).remove();
+                                    });
+                                    Swal.fire('Silindi!', response.message, 'success')
+                                } else {
+                                    Swal.fire('Hata!', response.message, 'error');
+                                }
+                            },
+                            error: function () {
+                                Swal.fire('Hata!', 'Sunucuyla iletişim kurulamadı.', 'error');
+                            }
+                        });
+                    }
+                })
+            });
+        });
+    </script>
+}

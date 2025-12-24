@@ -1,0 +1,280 @@
+﻿@model List<UrunSatisPortal.Models.Product>
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var categories = ViewBag.Categories as List<UrunSatisPortal.Models.Category>;
+    var selectedCatId = ViewBag.SelectedCategory as int?;
+    var searchTerm = ViewBag.SearchTerm as string;
+}
+
+<div class="row">
+    <div class="col-lg-3 mb-4">
+
+        <div class="card shadow-sm border-0 mb-4 rounded-4 overflow-hidden">
+            <div class="card-body bg-white p-4">
+                <h6 class="fw-bold text-uppercase text-muted mb-3" style="font-size: 0.8rem; letter-spacing: 1px;">Ürün Ara</h6>
+                <form action="/" method="get">
+                    <div class="position-relative">
+                        <input type="text" name="search" class="form-control form-control-lg bg-light border-0 ps-5" placeholder="Ara..." value="@searchTerm" style="font-size: 0.9rem;">
+                        <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-white py-3 border-0">
+                <h6 class="fw-bold text-uppercase text-muted mb-0" style="font-size: 0.8rem; letter-spacing: 1px;">Kategoriler</h6>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="/" class="list-group-item list-group-item-action border-0 py-3 px-4 @(selectedCatId == null ? "bg-primary text-white fw-bold" : "text-dark")">
+                    <i class="fas fa-th-large me-2"></i> Tüm Ürünler
+                </a>
+
+                @if (categories != null)
+                {
+                    @foreach (var cat in categories)
+                    {
+                        <a href="/?categoryId=@cat.Id"
+                           class="list-group-item list-group-item-action border-0 py-3 px-4 d-flex justify-content-between align-items-center @(selectedCatId == cat.Id ? "bg-primary text-white fw-bold" : "text-dark")">
+                            <span><i class="fas fa-angle-right me-2 small opacity-50"></i> @cat.Name</span>
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mt-4 rounded-4 text-white overflow-hidden" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="card-body p-4 text-center">
+                <i class="fas fa-headset fa-3x mb-3 opacity-75"></i>
+                <h5 class="fw-bold">Yardım mı lazım?</h5>
+                <p class="small opacity-75 mb-3">7/24 Canlı destek hattımız hizmetinizde.</p>
+                <button class="btn btn-sm btn-light text-primary fw-bold rounded-pill px-4">İletişime Geç</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-9">
+
+        @if (string.IsNullOrEmpty(searchTerm) && selectedCatId == null)
+        {
+            <div id="heroCarousel" class="carousel slide mb-5 shadow rounded-4 overflow-hidden" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active" style="height: 350px;">
+                        <img src="https://images.unsplash.com/photo-1556656793-02715d8dd6f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="d-block w-100" style="object-fit: cover; height: 100%; filter: brightness(0.7);">
+                        <div class="carousel-caption d-none d-md-block text-start">
+                            <span class="badge bg-warning text-dark mb-2">Yeni Sezon</span>
+                            <h2 class="display-5 fw-bold">Teknolojinin Zirvesi</h2>
+                            <p class="lead">En yeni elektronik ürünlerde %20'ye varan indirimler.</p>
+                            <a href="#" class="btn btn-primary btn-lg rounded-pill px-4 shadow">İncele</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item" style="height: 350px;">
+                        <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="d-block w-100" style="object-fit: cover; height: 100%; filter: brightness(0.6);">
+                        <div class="carousel-caption d-none d-md-block text-start">
+                            <span class="badge bg-info mb-2">Gaming</span>
+                            <h2 class="display-5 fw-bold">Oyun Dünyası</h2>
+                            <p class="lead">Profesyonel oyuncu ekipmanlarını keşfedin.</p>
+                            <a href="#" class="btn btn-light text-dark btn-lg rounded-pill px-4 shadow">Alışverişe Başla</a>
+                        </div>
+                    </div>
+                    <div class="carousel-item" style="height: 350px;">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="d-block w-100" style="object-fit: cover; height: 100%; filter: brightness(0.6);">
+                        <div class="carousel-caption d-none d-md-block text-start">
+                            <span class="badge bg-success mb-2">Mobil</span>
+                            <h2 class="display-5 fw-bold">Akıllı Telefonlar</h2>
+                            <p class="lead">Dünyayı cebinize sığdıran teknolojiler.</p>
+                            <a href="#" class="btn btn-outline-light btn-lg rounded-pill px-4">Keşfet</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        }
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold mb-0 text-dark">
+                @if (!string.IsNullOrEmpty(searchTerm))
+                {
+                    <span class="text-primary">"@searchTerm"</span>
+                    <span>için sonuçlar:</span>
+ }
+                else if (selectedCatId != null)
+                {
+                    <span>Kategori Ürünleri</span>
+                }
+                else
+                {
+
+                    <span>Öne Çıkan Ürünler</span>
+                }
+            </h4>
+
+            <div class="dropdown">
+                <button class="btn btn-white border shadow-sm dropdown-toggle rounded-pill px-3" type="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-sort-amount-down me-2 text-muted"></i> Sırala
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                    <li><a class="dropdown-item" href="#">Fiyat: Artan</a></li>
+                    <li><a class="dropdown-item" href="#">Fiyat: Azalan</a></li>
+                    <li><a class="dropdown-item" href="#">En Yeniler</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @if (Model.Count == 0)
+            {
+                <div class="col-12">
+                    <div class="text-center py-5">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4076/4076432.png" width="120" class="mb-3 opacity-50">
+                        <h4 class="text-muted">Üzgünüz, ürün bulunamadı.</h4>
+                        <a href="/" class="btn btn-outline-primary mt-2 rounded-pill px-4">Filtreleri Temizle</a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-4 col-sm-6">
+                        <div class="card h-100 border-0 shadow-sm product-card rounded-4 overflow-hidden position-relative group">
+
+                            <div class="position-absolute top-0 start-0 m-3 z-1">
+                                @if (item.Stock == 0)
+                                {
+                                    <span class="badge bg-danger shadow-sm rounded-pill px-3">Tükendi</span>
+                                }
+                                else if (item.Stock < 5)
+                                {
+                                    <span class="badge bg-warning text-dark shadow-sm rounded-pill px-3">Son @item.Stock</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-white text-dark shadow-sm rounded-pill px-3">Yeni</span>
+                                }
+                            </div>
+
+                            <div class="position-relative overflow-hidden bg-light" style="height: 220px;">
+                                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                {
+                                    <img src="@item.ImageUrl.Replace("\\", "/")" class="card-img-top w-100 h-100 product-img" style="object-fit: cover;" alt="@item.Name">
+                                }
+                                else
+                                {
+                                    <img src="https://via.placeholder.com/400x250?text=Resim+Yok" class="card-img-top w-100 h-100" style="object-fit: cover;">
+                                }
+
+                                <div class="product-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-25 opacity-0 transition-all">
+                                    <button class="btn btn-light rounded-circle shadow mx-1" title="İncele"><i class="fas fa-eye"></i></button>
+                                    <button class="btn btn-light rounded-circle shadow mx-1" title="Favorilere Ekle"><i class="far fa-heart"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="small text-uppercase text-muted fw-bold mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px;">
+                                    @(item.Category != null ? item.Category.Name : "Genel")
+                                </div>
+                                <h5 class="card-title fw-bold text-dark text-truncate mb-2">@item.Name</h5>
+
+                                <div class="mt-auto d-flex justify-content-between align-items-center pt-3">
+                                    <span class="fs-5 fw-bolder text-primary">@item.Price.ToString("N0") ₺</span>
+
+                                    @if (item.Stock > 0)
+                                    {
+                                        <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm add-to-cart transition-all" data-id="@item.Id">
+                                            <i class="fas fa-shopping-bag me-1"></i> Ekle
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Ürün Kartı Efektleri */
+    .product-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 3rem rgba(0,0,0,.1) !important;
+        }
+
+            .product-card:hover .product-overlay {
+                opacity: 1 !important;
+            }
+
+    .product-img {
+        transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img {
+        transform: scale(1.05);
+    }
+
+    /* Sol Menü */
+    .list-group-item {
+        transition: all 0.2s;
+    }
+
+        .list-group-item:hover {
+            padding-left: 1.5rem !important; /* Sağa kayma efekti */
+            background-color: #f8f9fa;
+        }
+
+        .list-group-item.active:hover {
+            background-color: #0d6efd;
+        }
+</style>
+
+@section Scripts {
+    <script>
+        $(".add-to-cart").click(function() {
+            var btn = $(this);
+            var id = btn.data("id");
+            btn.prop('disabled', true);
+
+            // Buton animasyonu
+            var originalHtml = btn.html();
+            btn.html('<i class="fas fa-spinner fa-spin"></i>');
+
+            $.ajax({
+                url: '/Cart/AddToCart',
+                type: 'POST',
+                data: { id: id },
+                success: function(response) {
+                    if(response.success) {
+                        toastr.success(response.message, "Harika");
+                        $("#cart-count").text(response.cartCount);
+                        $("#cart-count").animate({fontSize: "1.2em"}, 100).animate({fontSize: "0.75em"}, 100);
+                    } else {
+                        toastr.error(response.message, "Hata");
+                    }
+                },
+                error: function() {
+                    toastr.error("Bir hata oluştu!", "Hata");
+                },
+                complete: function() {
+                    btn.prop('disabled', false);
+                    btn.html(originalHtml); // Butonu eski haline getir
+                }
+            });
+        });
+    </script>
+}

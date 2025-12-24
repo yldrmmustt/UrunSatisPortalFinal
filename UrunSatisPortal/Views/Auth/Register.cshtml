@@ -1,0 +1,60 @@
+﻿@model UrunSatisPortal.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="card-header bg-success text-white text-center py-4">
+                <h4 class="fw-bold mb-0"><i class="fas fa-user-plus me-2"></i> Aramıza Katıl</h4>
+                <p class="mb-0 opacity-75 small">Hızlıca üye ol, fırsatları kaçırma.</p>
+            </div>
+            <div class="card-body p-5">
+
+                <form method="post">
+                    <div asp-validation-summary="All" class="text-danger mb-3 small"></div>
+
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input asp-for="FirstName" class="form-control" placeholder="Ad" required>
+                                <label>Adınız</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input asp-for="LastName" class="form-control" placeholder="Soyad" required>
+                                <label>Soyadınız</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Email" type="email" class="form-control" placeholder="E-posta" required>
+                        <label>E-posta Adresi</label>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input type="password" name="password" class="form-control" placeholder="Şifre" required>
+                        <label>Şifre Belirle</label>
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-success btn-lg fw-bold rounded-pill shadow-sm">
+                            Üyeliği Tamamla
+                        </button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p class="text-muted small">Zaten hesabın var mı?</p>
+                    <a href="/Auth/Login" class="btn btn-outline-dark btn-sm rounded-pill px-4">
+                        Giriş Yap
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

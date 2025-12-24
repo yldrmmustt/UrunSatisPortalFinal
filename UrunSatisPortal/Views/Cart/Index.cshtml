@@ -1,0 +1,91 @@
+﻿@model List<UrunSatisPortal.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Sepetim";
+    decimal totalPrice = Model.Sum(x => x.Quantity * x.Product.Price);
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 fw-bold">🛒 Alışveriş Sepetim</h2>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info text-center py-5">
+            <h4>Sepetinizde henüz ürün yok.</h4>
+            <a href="/" class="btn btn-primary mt-3">Alışverişe Başla</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-0">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>Ürün</th>
+                                    <th>Fiyat</th>
+                                    <th>Adet</th>
+                                    <th>Toplam</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                @if (!string.IsNullOrEmpty(item.Product.ImageUrl))
+                                                {
+                                                    <img src="@item.Product.ImageUrl.Replace("\\", "/")" width="50" class="rounded me-2">
+                                                }
+                                                <span class="fw-bold">@item.Product.Name</span>
+                                            </div>
+                                        </td>
+                                        <td>@item.Product.Price.ToString("C2")</td>
+                                        <td>
+                                            <span class="badge bg-secondary rounded-pill">x @item.Quantity</span>
+                                        </td>
+                                        <td class="fw-bold text-primary">
+                                            @((item.Quantity * item.Product.Price).ToString("C2"))
+                                        </td>
+                                        <td>
+                                            <a href="/Cart/Remove/@item.Product.Id" class="btn btn-sm btn-outline-danger" title="Sil">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-dark text-white fw-bold">Sipariş Özeti</div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Ara Toplam:</span>
+                            <span>@totalPrice.ToString("C2")</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Kargo:</span>
+                            <span class="text-success fw-bold">Bedava</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fs-5 fw-bold">Genel Toplam:</span>
+                            <span class="fs-4 fw-bold text-primary">@totalPrice.ToString("C2")</span>
+                        </div>
+                        <button class="btn btn-success w-100 btn-lg">Sepeti Onayla ✅</button>
+                        <a href="/" class="btn btn-outline-secondary w-100 mt-2">Alışverişe Dön</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

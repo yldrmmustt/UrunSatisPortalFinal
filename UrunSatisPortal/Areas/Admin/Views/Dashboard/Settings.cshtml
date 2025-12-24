@@ -1,0 +1,181 @@
+﻿@{
+    ViewData["Title"] = "Ayarlar";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
+</div>
+
+<div class="row">
+    <div class="col-12 col-xl-8">
+        <div class="card card-body border-0 shadow mb-4">
+            <h2 class="h5 mb-4">Genel Bilgiler</h2>
+            <form>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div>
+                            <label for="first_name">Ad</label>
+                            <input class="form-control" id="first_name" type="text" placeholder="Adınızı girin" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div>
+                            <label for="last_name">Soyad</label>
+                            <input class="form-control" id="last_name" type="text" placeholder="Soyadınızı girin" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-3">
+                        <label for="birthday">Doğum Günü</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-calendar-alt"></i>
+                            </span>
+                            <input data-datepicker="" class="form-control" id="birthday" type="text" placeholder="dd/mm/yyyy" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="gender">Cinsiyet</label>
+                        <select class="form-select mb-0" id="gender" aria-label="Gender select example">
+                            <option selected>Cinsiyet Seçin</option>
+                            <option value="1">Kadın</option>
+                            <option value="2">Erkek</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label for="email">E-Posta</label>
+                            <input class="form-control" id="email" type="email" placeholder="name@company.com" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input class="form-control" id="phone" type="number" placeholder="+90 555 000 0000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="h5 my-4">Adres Bilgileri</h2>
+                <div class="row">
+                    <div class="col-sm-9 mb-3">
+                        <div class="form-group">
+                            <label for="address">Adres</label>
+                            <input class="form-control" id="address" type="text" placeholder="Ev adresinizi girin" required>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 mb-3">
+                        <div class="form-group">
+                            <label for="number">No</label>
+                            <input class="form-control" id="number" type="number" placeholder="No" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4 mb-3">
+                        <div class="form-group">
+                            <label for="city">Şehir</label>
+                            <input class="form-control" id="city" type="text" placeholder="Şehir" required>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 mb-3">
+                        <label for="state">İlçe</label>
+                        <select class="form-select w-100" id="state">
+                            <option selected>Seçiniz</option>
+                            <option value="AL">Merkez</option>
+                            <option value="AK">Kepez</option>
+                            <option value="AZ">Muratpaşa</option>
+                            <option value="AR">Konyaaltı</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label for="zip">Posta Kodu</label>
+                            <input class="form-control" id="zip" type="tel" placeholder="ZIP" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-gray-800 mt-2 animate-up-2" type="submit">Hepsini Kaydet</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card card-body border-0 shadow mb-4 mb-xl-0">
+            <h2 class="h5 mb-4">Bildirimler & Uyarılar</h2>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex align-items-center justify-content-between px-0 border-bottom">
+                    <div>
+                        <h3 class="h6 mb-1">Şirket Haberleri</h3>
+                        <p class="small pe-4">Yeni ürünler ve güncellemelerden haberdar ol.</p>
+                    </div>
+                    <div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="user-notification-1">
+                            <label class="form-check-label" for="user-notification-1"></label>
+                        </div>
+                    </div>
+                </li>
+                <li class="list-group-item d-flex align-items-center justify-content-between px-0 border-bottom">
+                    <div>
+                        <h3 class="h6 mb-1">Hesap Hareketleri</h3>
+                        <p class="small pe-4">Hesabına giriş yapıldığında bildirim al.</p>
+                    </div>
+                    <div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="user-notification-2" checked>
+                            <label class="form-check-label" for="user-notification-2"></label>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+        <div class="row">
+            <div class="col-12 mb-4">
+                <div class="card shadow border-0 text-center p-0">
+                    <div class="profile-cover rounded-top" style="background-image: url('/volt/assets/img/profile-cover.jpg'); height: 150px; background-size: cover; background-position: center;"></div>
+                    <div class="card-body pb-5">
+                        <img src="~/volt/assets/img/team/profile-picture-3.jpg" class="avatar-xl rounded-circle mx-auto mt-n7 mb-4" alt="Neil Portrait">
+                        <h4 class="h3">Yönetici</h4>
+                        <h5 class="fw-normal">Bilgisayar Programcılığı</h5>
+                        <p class="text-gray mb-4">Akdeniz Üniversitesi, Antalya</p>
+                        <a class="btn btn-sm btn-gray-800 d-inline-flex align-items-center me-2" href="#">
+                            <i class="fas fa-user-plus me-1"></i> Bağlan
+                        </a>
+                        <a class="btn btn-sm btn-secondary" href="#">Mesaj Gönder</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 mb-4">
+                <div class="card card-body border-0 shadow mb-4">
+                    <h2 class="h5 mb-4">Profil Fotoğrafı Seç</h2>
+                    <div class="d-flex align-items-center">
+                        <div class="me-3">
+                            <img class="rounded avatar-xl" src="~/volt/assets/img/team/profile-picture-3.jpg" alt="change avatar">
+                        </div>
+                        <div class="file-field">
+                            <div class="d-flex justify-content-xl-center ms-xl-3">
+                                <div class="d-flex">
+                                    <span class="icon icon-md">
+                                        <i class="fas fa-paperclip me-3"></i>
+                                    </span>
+                                    <input type="file">
+                                    <div class="d-md-block text-left">
+                                        <div class="fw-normal text-dark mb-1">Dosya Seç</div>
+                                        <div class="text-gray small">JPG, GIF veya PNG. Max 800K</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,92 @@
+﻿@model UrunSatisPortal.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Yönetici Kaydı";
+    Layout = null; // Admin paneli layout'u olmadan, boş sayfada görünsün
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>Yönetici Kaydı</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link type="text/css" href="~/volt/css/volt.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <main>
+        <section class="vh-lg-100 mt-5 mt-lg-0 bg-soft d-flex align-items-center">
+            <div class="container">
+                <div class="row justify-content-center form-bg-image">
+                    <div class="col-12 d-flex align-items-center justify-content-center">
+                        <div class="bg-white shadow border-0 rounded border-light p-4 p-lg-5 w-100 fmxw-500">
+                            <div class="text-center text-md-center mb-4 mt-md-0">
+                                <h1 class="mb-0 h3">Yeni Yönetici Oluştur</h1>
+                                <p class="text-muted">Bu alan sadece yetkili personel içindir.</p>
+                            </div>
+
+                            @if (ViewBag.Error != null)
+                            {
+                                <div class="alert alert-danger">@ViewBag.Error</div>
+                            }
+
+                            <form method="post" class="mt-4">
+                                <div class="form-group mb-4">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <label>Ad</label>
+                                            <input asp-for="FirstName" class="form-control" placeholder="Adınız" required>
+                                        </div>
+                                        <div class="col-6">
+                                            <label>Soyad</label>
+                                            <input asp-for="LastName" class="form-control" placeholder="Soyadınız" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label>E-posta Adresi</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        <input asp-for="Email" type="email" class="form-control" placeholder="name@company.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label>Şifre</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-unlock-alt"></i></span>
+                                        <input type="password" name="password" class="form-control" placeholder="Şifreniz" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="fw-bold text-danger">Admin Davet Kodu</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text text-danger"><i class="fas fa-key"></i></span>
+                                        <input type="text" name="adminCode" class="form-control border-danger" placeholder="Özel kodu giriniz" required>
+                                    </div>
+                                    <small class="text-muted">Bu kodu bilmiyorsanız yönetici olamazsınız.</small>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-gray-800">Hesabı Oluştur</button>
+                                </div>
+                            </form>
+
+                            <div class="d-flex justify-content-center align-items-center mt-4">
+                                <span class="fw-normal">
+                                    Zaten hesabın var mı?
+                                    <a href="/Admin/Auth/Login" class="fw-bold">Giriş Yap</a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="~/volt/vendor/bootstrap/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

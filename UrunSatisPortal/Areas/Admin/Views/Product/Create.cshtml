@@ -1,0 +1,101 @@
+﻿@model UrunSatisPortal.Models.Product
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yeni Ürün Ekle</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-success text-white py-3">
+                        <h4 class="mb-0"><i class="bi bi-box-seam"></i> Yeni Ürün Oluştur</h4>
+                    </div>
+                    <div class="card-body p-4">
+
+                        <form method="post" enctype="multipart/form-data">
+
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Ürün Adı</label>
+                                        <input asp-for="Name" class="form-control" placeholder="Örn: iPhone 13" />
+                                        <span asp-validation-for="Name" class="text-danger small"></span>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Açıklama</label>
+                                        <textarea asp-for="Description" class="form-control" rows="3" placeholder="Ürün özellikleri..."></textarea>
+                                        <span asp-validation-for="Description" class="text-danger small"></span>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-bold">Fiyat (₺)</label>
+                                            <input asp-for="Price" type="number" step="0.01" class="form-control" />
+                                            <span asp-validation-for="Price" class="text-danger small"></span>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-bold">Stok Adedi</label>
+                                            <input asp-for="Stock" type="number" class="form-control" />
+                                            <span asp-validation-for="Stock" class="text-danger small"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Kategori</label>
+                                        <select asp-for="CategoryId" asp-items="ViewBag.CategoryList" class="form-select">
+                                            <option value="">-- Kategori Seçiniz --</option>
+                                        </select>
+                                        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="mb-3 p-3 border rounded bg-white text-center">
+                                        <label class="form-label fw-bold">Ürün Görseli</label>
+
+                                        <img id="imgPreview" src="#" class="img-fluid mb-2 rounded border" style="display:none; max-height: 200px;" />
+
+                                        <input type="file" name="file" class="form-control form-control-sm" onchange="previewImage(this)" />
+                                        <small class="text-muted">.jpg, .png veya .jpeg</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-3">
+                                <button type="submit" class="btn btn-success btn-lg">Ürünü Kaydet</button>
+                                <a href="/Admin/Product" class="btn btn-outline-secondary">İptal</a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    var img = document.getElementById('imgPreview');
+                    img.src = e.target.result;
+                    img.style.display = 'block'; // Resmi görünür yap
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+
+</body>
+</html>

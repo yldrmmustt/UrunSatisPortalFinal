@@ -1,0 +1,145 @@
+﻿@using UrunSatisPortal.Extensions
+@using UrunSatisPortal.Models
+@using Microsoft.AspNetCore.Identity
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeknoStore - En İyi Ürünler</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .footer {
+            background: #212529;
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        /* Dropdown menü için ufak ayar */
+        .dropdown-menu {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-microchip"></i> TeknoStore</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="/">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Hakkımızda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">İletişim</a></li>
+
+                    <li class="nav-item ms-2 me-2">
+                        @{
+                            var cart = Context.Session.GetObject<List<CartItem>>("Sepet");
+                            var count = cart == null ? 0 : cart.Sum(x => x.Quantity);
+                        }
+                        <a class="btn btn-light position-relative text-primary fw-bold btn-sm" href="/Cart">
+                            <i class="fas fa-shopping-basket"></i> Sepetim
+                            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                @count
+                            </span>
+                        </a>
+                    </li>
+
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        // Giriş yapan kullanıcının bilgilerini çek
+                        var user = await UserManager.GetUserAsync(User);
+                        var displayName = user != null ? $"{user.FirstName} {user.LastName}" : User.Identity?.Name;
+                        // Resim yoksa varsayılan ikon
+                        var profileImg = !string.IsNullOrEmpty(user?.ProfilePicture)
+                        ? user.ProfilePicture
+                        : "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
+
+                        <li class="nav-item dropdown ms-2">
+                            <a class="nav-link dropdown-toggle btn btn-outline-light border-0 d-flex align-items-center gap-2" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <img src="@profileImg" class="rounded-circle border border-2 border-white" style="width: 32px; height: 32px; object-fit: cover;">
+                                <span class="fw-bold text-white small">@displayName</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end p-2">
+                                <li><span class="dropdown-header text-muted small">Yönetici Hesabı</span></li>
+                                <li><a class="dropdown-item rounded" href="/Admin/Dashboard"><i class="fas fa-tachometer-alt me-2 text-primary"></i> Panel</a></li>
+                                <li><a class="dropdown-item rounded" href="/Admin/Profile"><i class="fas fa-user-cog me-2 text-info"></i> Ayarlar</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item rounded text-danger" href="/Admin/Auth/Logout"><i class="fas fa-sign-out-alt me-2"></i> Çıkış Yap</a></li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                    <li class="nav-item ms-2">
+                        <a class="nav-link text-dark fw-bold" href="/Auth/Login">
+                            <i class="fas fa-sign-in-alt me-1"></i> Giriş
+                        </a>
+                    </li>
+                    <li class="nav-item ms-1">
+                        <a class="btn btn-primary btn-sm text-white fw-bold rounded-pill px-3" href="/Auth/Register">
+                            Kayıt Ol
+                        </a>
+                    </li>
+                    }
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="min-height: 80vh;">
+        @RenderBody()
+    </div>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 TeknoStore. Tüm hakları saklıdır.</p>
+            <small class="text-muted">Öğrenci Projesidir.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+        var connection = new signalR.HubConnectionBuilder().withUrl("/general-hub").build();
+
+        connection.on("ReceiveMessage", function (message) {
+            toastr.options = { "closeButton": true, "progressBar": true, "positionClass": "toast-bottom-right", "timeOut": "5000" }
+            toastr.success(message, '🔔 Yeni Ürün Alarmı!');
+        });
+
+        connection.start().then(function () {
+            console.log("SignalR Bağlantısı Başarılı! 🟢");
+        }).catch(function (err) {
+            return console.error(err.toString());
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
